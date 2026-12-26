@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" preserveAspectRatio="none" viewBox="0 0 1400 900">
+  <style>
+    .wave-ribbon-1 {
+      animation: driftWave1 14s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .wave-ribbon-2 {
+      animation: driftWave2 18s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes driftWave1 {
+      0% {
+        transform: translate3d(-10px, -8px, 0);
+      }
+      100% {
+        transform: translate3d(10px, 8px, 0);
+      }
+    }
+
+    @keyframes driftWave2 {
+      0% {
+        transform: translate3d(12px, 6px, 0);
+      }
+      100% {
+        transform: translate3d(-12px, -6px, 0);
+      }
+    }
+  </style>
+
+  <g class="wave-ribbon-1">
+    <path fill="none" stroke="#ff241c" stroke-width="1.15" d="M-40 185c185 55 270 295 445 295 155 0 165-235 300-235 145 0 175 405 330 405 135 0 245-170 405-80" opacity=".20" />
+    <path fill="none" stroke="#ff241c" stroke-width=".85" d="M-40 192c185 57.2 270 292 445 292 155 0 165-232.4 300-232.4 145 0 175 401.2 330 401.2 135 0 245-167.8 405-78.6" opacity=".24" />
+    <path fill="none" stroke="#ff241c" stroke-width="1.15" d="M-40 199c185 59.4 270 289 445 289 155 0 165-229.8 300-229.8 145 0 175 397.4 330 397.4 135 0 245-165.6 405-77.2" opacity=".28" />
+    <path fill="none" stroke="#ff241c" stroke-width=".85" d="M-40 206c185 61.6 270 286 445 286 155 0 165-227.2 300-227.2 145 0 175 393.6 330 393.6 135 0 245-163.4 405-75.8" opacity=".32" />
+    <path fill="none" stroke="#ff241c" stroke-width="1.15" d="M-40 213c185 63.8 270 283 445 283 155 0 165-224.6 300-224.6 145 0 175 389.8 330 389.8 135 0 245-161.2 405-74.4" opacity=".36" />
+    <path fill="none" stroke="#ff241c" stroke-width=".85" d="M-40 220c185 66 270 280 445 280 155 0 165-222 300-222 145 0 175 386 330 386 135 0 245-159 405-73" opacity=".40" />
+    <path fill="none" stroke="#ff241c" stroke-width="1.15" d="M-40 227c185 68.2 270 277 445 277 155 0 165-219.4 300-219.4 145 0 175 382.2 330 382.2 135 0 245-156.8 405-71.6" opacity=".44" />
+    <path fill="none" stroke="#ff241c" stroke-width=".85" d="M-40 234c185 70.4 270 274 445 274 155 0 165-216.8 300-216.8 145 0 175 378.4 330 378.4 135 0 245-154.6 405-70.2" opacity=".48" />
+    <path fill="none" stroke="#ff241c" stroke-width="1.15" d="M-40 241c185 72.6 270 271 445 271 155 0 165-214.2 300-214.2 145 0 175 374.6 330 374.6 135 0 245-152.4 405-68.8" opacity=".52" />
+    <path fill="none" stroke="#ff241c" stroke-width=".85" d="M-40 248c185 74.8 270 268 445 268 155 0 165-211.6 300-211.6 145 0 175 370.8 330 370.8 135 0 245-150.2 405-67.4" opacity=".55" />
+    <path fill="none" stroke="#ff241c" stroke-width="1.15" d="M-40 255c185 77 270 265 445 265 155 0 165-209 300-209 145 0 175 367 330 367 135 0 245-148 405-66" opacity=".52" />
+    <path fill="none" stroke="#ff241c" stroke-width=".85" d="M-40 262c185 79.2 270 262 445 262 155 0 165-206.4 300-206.4 145 0 175 363.2 330 363.2 135 0 245-145.8 405-64.6" opacity=".48" />
+    <path fill="none" stroke="#ff241c" stroke-width="1.15" d="M-40 269c185 81.4 270 259 445 259 155 0 165-203.8 300-203.8 145 0 175 359.4 330 359.4 135 0 245-143.6 405-63.2" opacity=".44" />
+    <path fill="none" stroke="#ff241c" stroke-width=".85" d="M-40 276c185 83.6 270 256 445 256 155 0 165-201.2 300-201.2 145 0 175 355.6 330 355.6 135 0 245-141.4 405-61.8" opacity=".40" />
+    <path fill="none" stroke="#ff241c" stroke-width="1.15" d="M-40 283c185 85.8 270 253 445 253 155 0 165-198.6 300-198.6 145 0 175 351.8 330 351.8 135 0 245-139.2 405-60.4" opacity=".36" />
+    <path fill="none" stroke="#ff241c" stroke-width=".85" d="M-40 290c185 88 270 250 445 250 155 0 165-196 300-196 145 0 175 348 330 348 135 0 245-137 405-59" opacity=".32" />
+    <path fill="none" stroke="#ff241c" stroke-width="1.15" d="M-40 297c185 90.2 270 247 445 247 155 0 165-193.4 300-193.4 145 0 175 344.2 330 344.2 135 0 245-134.8 405-57.6" opacity=".28" />
+    <path fill="none" stroke="#ff382b" stroke-width="3" d="M-20 205c170 70 270 275 425 275 150 0 180-235 300-235 145 0 185 405 330 405 135 0 255-105 385-80" opacity=".42" />
+  </g>
+
+  <g class="wave-ribbon-2">
+    <path fill="none" stroke="#ff2a20" stroke-width="1.1" d="M-40 790c220-35 355-70 510-70 140 0 180-330 320-330s220 65 340 65c130 0 190 215 310 245" opacity=".20" />
+    <path fill="none" stroke="#ff2a20" stroke-width=".8" d="M-40 783.2c220-36 355-73.2 510-73.2 140 0 180-313.6 320-313.6s220 63.8 340 63.8c130 0 190 214.8 310 244" opacity=".25" />
+    <path fill="none" stroke="#ff2a20" stroke-width="1.1" d="M-40 776.4c220-37 355-76.4 510-76.4 140 0 180-297.2 320-297.2s220 62.6 340 62.6c130 0 190 214.6 310 243" opacity=".30" />
+    <path fill="none" stroke="#ff2a20" stroke-width=".8" d="M-40 769.6c220-38 355-79.6 510-79.6 140 0 180-280.8 320-280.8s220 61.4 340 61.4c130 0 190 214.4 310 242" opacity=".35" />
+    <path fill="none" stroke="#ff2a20" stroke-width="1.1" d="M-40 762.8c220-39 355-82.8 510-82.8 140 0 180-264.4 320-264.4s220 60.2 340 60.2c130 0 190 214.2 310 241" opacity=".40" />
+    <path fill="none" stroke="#ff2a20" stroke-width=".8" d="M-40 756c220-40 355-86 510-86 140 0 180-248 320-248s220 59 340 59c130 0 190 214 310 240" opacity=".45" />
+    <path fill="none" stroke="#ff2a20" stroke-width="1.1" d="M-40 749.2c220-41 355-89.2 510-89.2 140 0 180-231.6 320-231.6s220 57.8 340 57.8c130 0 190 213.8 310 239" opacity=".50" />
+    <path fill="none" stroke="#ff2a20" stroke-width=".8" d="M-40 742.4c220-42 355-92.4 510-92.4 140 0 180-215.2 320-215.2s220 56.6 340 56.6c130 0 190 213.6 310 238" opacity=".52" />
+    <path fill="none" stroke="#ff2a20" stroke-width="1.1" d="M-40 735.6c220-43 355-95.6 510-95.6 140 0 180-198.8 320-198.8s220 55.4 340 55.4c130 0 190 213.4 310 237" opacity=".48" />
+    <path fill="none" stroke="#ff2a20" stroke-width=".8" d="M-40 728.8c220-44 355-98.8 510-98.8 140 0 180-182.4 320-182.4s220 54.2 340 54.2c130 0 190 213.2 310 236" opacity=".43" />
+    <path fill="none" stroke="#ff2a20" stroke-width="1.1" d="M-40 722c220-45 355-102 510-102 140 0 180-166 320-166s220 53 340 53c130 0 190 213 310 235" opacity=".38" />
+    <path fill="none" stroke="#ff2a20" stroke-width=".8" d="M-40 715.2C180 669.2 315 610 470 610c140 0 180-149.6 320-149.6s220 51.8 340 51.8c130 0 190 212.8 310 234" opacity=".33" />
+    <path fill="none" stroke="#ff2a20" stroke-width="1.1" d="M-40 708.4C180 661.4 315 600 470 600c140 0 180-133.2 320-133.2s220 50.6 340 50.6c130 0 190 212.6 310 233" opacity=".28" />
+    <path fill="none" stroke="#ff2a20" stroke-width=".8" d="M-40 701.6C180 653.6 315 590 470 590c140 0 180-116.8 320-116.8s220 49.4 340 49.4c130 0 190 212.4 310 232" opacity=".23" />
+    <path fill="none" stroke="#ff2a20" stroke-width="1.1" d="M-40 694.8C180 645.8 315 580 470 580c140 0 180-100.4 320-100.4s220 48.2 340 48.2c130 0 190 212.2 310 231" opacity=".18" />
+    <path fill="none" stroke="#ff2a20" stroke-width=".8" d="M-40 688c220-50 355-118 510-118 140 0 180-84 320-84s220 47 340 47c130 0 190 212 310 230" opacity=".14" />
+    <path fill="none" stroke="#ff3a2c" stroke-width="2.5" d="M-20 800c210-35 350-80 490-80 155 0 190-330 320-330 140 0 220 65 340 65 140 0 200 220 290 245" opacity=".40" />
+  </g>
+</svg>
