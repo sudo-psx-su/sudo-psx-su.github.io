@@ -943,14 +943,34 @@ window.jailbreakSuccess = function () {
   } else if (wasStarted() && document.body.className.indexOf('done') < 0) {
     applyRetryStyle();
     setTimeout(function () { startOnce(); }, 250);
-  } else {
-    // ضغط تلقائي على زر Start بعد 3 ثواني
-    setTimeout(function () {
-      if (!starting && !b.disabled && !alreadyDone()) {
-        b.click();
+   } else {
+    // الانتظار حتى ينتهي الكاش الأوفلاين قبل الضغط التلقائي
+    var autoClicked = false;
+    function triggerAutoStart() {
+      if (autoClicked || starting || b.disabled || alreadyDone()) return;
+      autoClicked = true;
+      setTimeout(function () {
+        if (!starting && !b.disabled && !alreadyDone()) {
+          b.click();
+        }
+      }, 3000);
+    }
+
+    var acCheck = window.applicationCache;
+    if (acCheck) {
+      // إذا كان الكاش جاهز أو غير مدعوم أو فشل، ابدأ العد التنازلي
+      acCheck.addEventListener('cached', triggerAutoStart, false);
+      acCheck.addEventListener('noupdate', triggerAutoStart, false);
+      acCheck.addEventListener('error', triggerAutoStart, false);
+      // احتياطاً: إذا كان الكاش منتهي مسبقاً (IDLE)
+      if (acCheck.status === 1 /* IDLE */) {
+        triggerAutoStart();
       }
-    }, 3000);
+    } else {
+      triggerAutoStart();
+    }
   }
+
 })();
 </script>
 </body>
