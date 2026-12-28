@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl" manifest="cache.appcache">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Caching Offline...</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #0d0d12;
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .card {
+      background: rgba(128, 0, 32, 0.22);
+      border: 2px solid rgba(180, 30, 60, 0.7);
+      border-radius: 18px;
+      padding: 40px 50px;
+      width: min(460px, 90%);
+      box-shadow: 0 0 35px rgba(128, 0, 32, 0.35);
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 18px;
+      color: #ffccd5;
+    }
+    #status {
+      font-size: 16px;
+      color: #f1f1f1;
+      margin-bottom: 20px;
+      min-height: 24px;
+    }
+    .bar-wrap {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    #bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #800020, #d6284b);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    #pct {
+      font-size: 18px;
+      font-weight: bold;
+      color: #ff8fa3;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>جاري حفظ الملفات أوفلاين</h1>
+    <div id="status">جاري التحقق من الكاش...</div>
+    <div class="bar-wrap"><div id="bar"></div></div>
+    <div id="pct">0%</div>
+  </div>
+
+  <script>
+    (function () {
+      var statusEl = document.getElementById('status');
+      var barEl = document.getElementById('bar');
+      var pctEl = document.getElementById('pct');
+      var redirected = false;
+
+      function goToIndex(msg) {
+        if (redirected) return;
+        redirected = true;
+        if (msg) statusEl.textContent = msg;
+        barEl.style.width = '100%';
+        pctEl.textContent = '100%';
+        setTimeout(function () {
+          window.location.replace('index.html');
+        }, 800);
+      }
+
+      var ac = window.applicationCache;
+      if (!ac) {
+        goToIndex('الكاش غير مدعوم، جاري التحويل...');
+        return;
+      }
+
+      ac.addEventListener('checking', function () {
+        statusEl.textContent = 'جاري فحص التحديثات...';
+      }, false);
+
+      ac.addEventListener('downloading', function () {
+        statusEl.textContent = 'جاري تحميل الملفات للكاش...';
+      }, false);
+
+      ac.addEventListener('progress', function (e) {
+        if (e && e.lengthComputable && e.total > 0) {
+          var p = Math.round((e.loaded / e.total) * 100);
+          barEl.style.width = p + '%';
+          pctEl.textContent = p + '%';
+          statusEl.textContent = 'جاري التخزين: ' + e.loaded + ' / ' + e.total;
+        }
+      }, false);
+
+      ac.addEventListener('cached', function () {
+        goToIndex('تم الحفظ بنجاح! جاري التحويل...');
+      }, false);
+
+      ac.addEventListener('noupdate', function () {
+        goToIndex('الكاش جاهز ومحدّث! جاري التحويل...');
+      }, false);
+
+      ac.addEventListener('updateready', function () {
+        try { ac.swapCache(); } catch (e) {}
+        goToIndex('تم تحديث الكاش! جاري التحويل...');
+      }, false);
+
+      ac.addEventListener('error', function () {
+        goToIndex('تعذر تحديث الكاش (أو أنت أوفلاين)، جاري التحويل...');
+      }, false);
+
+      // احتياطاً: إذا كان الكاش منتهي مسبقاً
+      setTimeout(function () {
+        if (ac.status === 1 /* IDLE */ || ac.status === 0 /* UNCACHED */) {
+          goToIndex('جاري التحويل...');
+        }
+      }, 4000);
+    })();
+  </script>
+</body>
+</html>

@@ -1,12 +1,14 @@
-﻿# v3
-CACHE MANIFEST
-# rev 23
-# rev 6
+﻿CACHE MANIFEST
+# v4
 
+CACHE:
+cache.html
 index.html
 f.ttf
 goldhen.bin
 rpc_worker.js
+style.css
+waves.svg
 
 NETWORK:
 *
