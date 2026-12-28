@@ -8,7 +8,6 @@
 <script>window.__wobAutoStart=false;</script>
 <script>
 window.__fbShowWelcomeNow = function () {
-  // Welcome splash removed; keep the hook safe for any caller.
   try {
     if (typeof window.__fbOnDone === 'function') window.__fbOnDone();
     else document.body.className = 'done';
@@ -50,7 +49,6 @@ window.jailbreakSuccess = function () {
         </div>
 
 <style>
-  /* إخفاء النصوص والأقسام المطلوبة بصرياً فقط بدون حذفها من الكود */
   #sub,
   #homeInfo,
   #settingsPanel {
@@ -100,6 +98,18 @@ window.jailbreakSuccess = function () {
     100% {
       box-shadow: 0 0 0 0 rgba(128, 0, 32, 0);
     }
+  }
+  #sub,
+  #homeInfo,
+  #settingsPanel,
+  #status,
+  #runSteps,
+  #elapsedMsg,
+  #msg,
+  #successMsg,
+  #failMsg,
+  #loaderInfo {
+    display: none !important;
   }
 </style>
 
@@ -743,7 +753,6 @@ window.jailbreakSuccess = function () {
     if (elapsedMsgEl) elapsedMsgEl.textContent = '';
     if (statusEl) statusEl.textContent = 'Preparing...';
     setRunStep(1);
-    /* Timer starts only when the real jailbreak chain begins (__fbStartElapsed). */
     detectInfo();
     if (isFw1404()) {
       window.selectedPayload = 'goldhen';
@@ -847,9 +856,7 @@ window.jailbreakSuccess = function () {
       } catch (e) {}
       return;
     }
-    /* Only log the final give-up - intermediate auto-retries clutter Recent. */
     if (statusEl) statusEl.textContent = 'Retrying (' + n + '/' + LIMIT + ')...';
-    /* Same short gap as origin/master (repo almost lands first try). */
     setTimeout(function () {
       try { location.reload(); } catch (e) {}
     }, 100);
@@ -868,7 +875,6 @@ window.jailbreakSuccess = function () {
     try { recordRun('ok'); } catch (eR) {}
     stopElapsed();
     try { if (typeof window.__fbSetPayload === 'function') window.__fbSetPayload(true); } catch (e) {}
-    /* Stay on the loader card showing the 3. Done state and elapsed time. */
     try { document.body.className = 'done'; } catch (eB) {}
     try { showLoader(); } catch (eL) {}
     try { detectInfo(); } catch (eI) {}
@@ -914,7 +920,6 @@ window.jailbreakSuccess = function () {
     bodyObs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
 
-  /* AppCache offline handler */
   (function bindAppCache() {
     var ac = window.applicationCache;
     if (!ac) return;
@@ -943,32 +948,6 @@ window.jailbreakSuccess = function () {
   } else if (wasStarted() && document.body.className.indexOf('done') < 0) {
     applyRetryStyle();
     setTimeout(function () { startOnce(); }, 250);
-   } else {
-    // الانتظار حتى ينتهي الكاش الأوفلاين قبل الضغط التلقائي
-    var autoClicked = false;
-    function triggerAutoStart() {
-      if (autoClicked || starting || b.disabled || alreadyDone()) return;
-      autoClicked = true;
-      setTimeout(function () {
-        if (!starting && !b.disabled && !alreadyDone()) {
-          b.click();
-        }
-      }, 3000);
-    }
-
-    var acCheck = window.applicationCache;
-    if (acCheck) {
-      // إذا كان الكاش جاهز أو غير مدعوم أو فشل، ابدأ العد التنازلي
-      acCheck.addEventListener('cached', triggerAutoStart, false);
-      acCheck.addEventListener('noupdate', triggerAutoStart, false);
-      acCheck.addEventListener('error', triggerAutoStart, false);
-      // احتياطاً: إذا كان الكاش منتهي مسبقاً (IDLE)
-      if (acCheck.status === 1 /* IDLE */) {
-        triggerAutoStart();
-      }
-    } else {
-      triggerAutoStart();
-    }
   }
 
 })();
